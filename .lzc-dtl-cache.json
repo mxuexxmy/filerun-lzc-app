@@ -1,0 +1,45 @@
+{
+  "name": "FileRun",
+  "package": "xyz.mxue.filerun",
+  "description": "FileRun 是一个基于 Web 的自托管文件同步和共享应用程序。",
+  "homepage": "https://github.com/filerun/docker",
+  "author": "filerun",
+  "app_features": [
+    "public_path"
+  ],
+  "subdomain": "filerun",
+  "version": "0.0.1",
+  "public_paths": [
+    "/"
+  ],
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "filerun_80_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_mariadb_10.1": {
+    "originalImage": "mariadb:10.1",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/mariadb:bd44f3ef0bf4544a",
+    "timestamp": "2025-04-23T12:52:45.100Z"
+  },
+  "mariadb_volume_/var/lib/mysql_action": "emptyDir",
+  "mariadb_volume_/var/lib/mysql_location": "app_data",
+  "image_filerun_filerun_8.1": {
+    "originalImage": "filerun/filerun:8.1",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/filerun/filerun:b67bb25ab08b605d",
+    "timestamp": "2025-04-23T12:56:03.210Z"
+  },
+  "filerun_volume_/var/www/html_action": "emptyDir",
+  "filerun_volume_/var/www/html_location": "app_data",
+  "filerun_volume_/user-files_action": "emptyDir",
+  "filerun_volume_/user-files_location": "app_data"
+}
